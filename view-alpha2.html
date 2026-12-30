@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#111b30">
+<meta name="description" content="LumaCairn for Three.js: an experimental WebGPU geometry and diffuse lighting prototype. Interactive public preview.">
+<title>LumaCairn for Three.js — WebGPU Lab</title>
+<link rel="stylesheet" href="./assets/lab-preview2.css">
+</head>
+<body>
+<div class="aurora" aria-hidden="true"></div>
+<main>
+<header class="topbar">
+  <a class="brand" href="./" aria-label="LumaCairn for Three.js"><svg width="38" height="38" viewBox="0 0 38 38" fill="none" aria-hidden="true"><rect width="38" height="38" rx="12" fill="#c5f6fa" fill-opacity=".12"/><path d="M19 5 33 25 19 32 5 25 19 5Z" stroke="#a9f0ec" stroke-width="1.4"/><path d="m19 5 0 27M5 25l14-8 14 8" stroke="#a9f0ec" stroke-width="1.4" stroke-linejoin="round"/><circle cx="19" cy="17" r="2.5" fill="#e8fffa"/></svg><span><strong>LumaCairn</strong><span class="subbrand">for Three.js</span></span></a>
+  <span class="version"><span class="dot"></span> PUBLIC PREVIEW · α.2</span>
+</header>
+<section class="intro" aria-labelledby="heading">
+  <div><p class="eyebrow">WEBGPU / GEOMETRY + LIGHT</p><h1 id="heading">幾何與光照<span class="gradient-text">實驗室</span></h1><p class="lead">在同一個程序化場景中，比較直接光與一次漫反射。切換光源、隔板及幾何細節，觀察即時渲染的變化。</p></div>
+  <div class="intro-note"><span>INDEPENDENT EXPERIMENT</span><strong>0.1.0-alpha.2</strong><small>實驗性原型 · 非正式套件</small></div>
+</section>
+<section class="glass lab" aria-labelledby="lab-title">
+  <div class="lab-header"><div><p class="eyebrow">INTERACTIVE VIEWPORT</p><h2 id="lab-title">即時渲染</h2></div><output id="mode" class="status" role="status">正在初始化 WebGPU…</output></div>
+  <nav class="toolbar" aria-label="場景與渲染模式"><button id="hue" type="button">紅／綠發光牆</button><button id="wall" type="button">加入隔板</button><button id="stress" type="button">幾何壓力測試</button><button id="stock" type="button">Three.js 基準</button></nav>
+  <figure aria-label="互動 3D 渲染畫面"><img id="static-preview" class="static-preview" src="./assets/room-preview.webp" alt="實際 WebGPU 軟體渲染畫面：左側直接光、右側加上一次漫反射。靜態預覽，無法互動。" hidden><canvas width="800" height="500" aria-label="LumaCairn 場景渲染畫面"></canvas><i class="split" aria-hidden="true"></i><aside class="split-labels"><span>直接光</span><span>直接光 + 一次漫反射</span></aside></figure>
+  <div class="controls"><label for="lamp"><span>光源位置 <output id="lamp-value">0.00</output></span><input id="lamp" type="range" min="-1.7" max="1.7" step=".05" value="0"></label><label for="zoom"><span>相機距離 <output id="zoom-value">6</output></span><input id="zoom" type="range" min="4" max="35" value="6"></label><label for="err"><span>投影誤差 <output id="err-value">4 px</output></span><input id="err" type="range" min="1" max="45" value="4"></label></div>
+  <p class="stats" id="stats">等待渲染器初始化…</p>
+  <noscript><p>請啟用 JavaScript 以執行此互動實驗。</p></noscript>
+</section>
+<section class="features" aria-label="技術細節"><article class="glass feature"><span class="feature-no">01 / GEOMETRY</span><h2>自適應幾何</h2><p>依投影誤差選擇物件細節等級，以 GPU 視錐剔除與索引壓縮減少提交工作。</p></article><article class="glass feature"><span class="feature-no">02 / LIGHT</span><h2>一次漫反射</h2><p>比較直接光與間接色彩擴散；切換發光牆與遮蔽物，查看光傳輸差異。</p></article><article class="glass feature"><span class="feature-no">03 / COMPARE</span><h2>渲染對照</h2><p>使用 Three.js WebGL 基準模式比較相同場景。兩種渲染路徑不構成硬體效能基準測試。</p></article></section>
+<section class="glass note"><h2>關於此預覽</h2><p>本實驗為獨立研究原型，尚未完成實體 GPU 效能驗證與正式發布審查。支援 WebGPU 的瀏覽器才可使用完整功能；若僅支援 WebGL 則使用 Three.js 直接光模式；兩者均無法使用時顯示實際渲染的靜態預覽。畫格間隔受裝置和瀏覽器排程影響，不代表 GPU 渲染時間。</p></section>
+<footer><span>LumaCairn for Three.js · Public preview</span><a href="./THIRD_PARTY_NOTICES.txt">第三方授權</a></footer>
+</main>
+<script type="module" src="./assets/lab-preview2.js"></script>
+<script>for (const [id,suffix,decimals] of [['lamp','',2],['zoom','',0],['err',' px',0]]) { const el=document.getElementById(id),out=document.getElementById(id+'-value'); const update=()=>out.value=Number(el.value).toFixed(decimals)+suffix; el.addEventListener('input',update); update(); }</script>
+</body></html>
